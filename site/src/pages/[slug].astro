@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import OneColLayout from '../layouts/OneColLayout.astro'
+import PortableText from '../components/PortableText.astro'
+import {getSiteSettings, getAllPageSlugs, getPageBySlug} from '../lib/sanity'
+
+export async function getStaticPaths() {
+  const slugs = await getAllPageSlugs()
+  return slugs.filter((s) => s.slug !== 'profile').map((s) => ({params: {slug: s.slug}}))
+}
+
+const {slug} = Astro.params
+const siteSettings = await getSiteSettings()
+const page = await getPageBySlug(slug!)
+
+if (!page) {
+  return Astro.redirect('/')
+}
+---
+<BaseLayout siteSettings={siteSettings} title={page.title} currentPath={`/${slug}`} footerMaxWidth="640px">
+  <OneColLayout>
+    <div class="profile-page">
+      <h1>{page.title}</h1>
+      <div class="page-body">
+        <PortableText blocks={(page.body as never) || []} />
+      </div>
+    </div>
+  </OneColLayout>
+</BaseLayout>

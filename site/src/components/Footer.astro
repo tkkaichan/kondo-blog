@@ -1,0 +1,13 @@
+---
+import type {SiteSettings} from '../lib/types'
+
+interface Props {
+  siteSettings: SiteSettings
+  maxWidth?: string
+}
+const {siteSettings, maxWidth} = Astro.props
+---
+<footer class="site" style={maxWidth ? `max-width:${maxWidth};` : undefined}>
+  <span>© {siteSettings.siteTitle}</span>
+  <span><a href="/rss.xml">RSS</a></span>
+</footer>

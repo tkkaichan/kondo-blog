@@ -1,0 +1,29 @@
+---
+import type {GetStaticPaths} from 'astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import TwoColLayout from '../../layouts/TwoColLayout.astro'
+import PostListItem from '../../components/PostListItem.astro'
+import Sidebar from '../../components/Sidebar.astro'
+import {getSiteSettings, getAllPosts} from '../../lib/sanity'
+
+export const getStaticPaths = (async ({paginate}) => {
+  const posts = await getAllPosts()
+  return paginate(posts, {pageSize: 10})
+}) satisfies GetStaticPaths
+
+const {page} = Astro.props
+const siteSettings = await getSiteSettings()
+---
+<BaseLayout siteSettings={siteSettings} title="ブログ" currentPath="/blog">
+  <TwoColLayout>
+    <div class="list-head">
+      <span class="label">ブログ</span>
+    </div>
+    {page.data.map((post) => <PostListItem post={post} />)}
+    <div class="pagination">
+      <span>{page.url.prev && <a href={page.url.prev}>新しい記事へ</a>}</span>
+      <span>{page.url.next && <a href={page.url.next}>古い記事へ</a>}</span>
+    </div>
+    <Sidebar slot="aside" siteSettings={siteSettings} />
+  </TwoColLayout>
+</BaseLayout>

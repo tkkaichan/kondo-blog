@@ -1,0 +1,20 @@
+---
+import type {SiteSettings} from '../../lib/types'
+import {urlFor} from '../../lib/sanity'
+
+interface Props {
+  siteSettings: SiteSettings
+}
+const {siteSettings} = Astro.props
+const {profileWidget, snsLinks} = siteSettings
+---
+<div class="widget profile-w">
+  <span class="label">書いている人</span>
+  {profileWidget?.photo && <img class="photo" src={urlFor(profileWidget.photo, 144)} alt="" />}
+  {profileWidget?.text && <p>{profileWidget.text}</p>}
+  {snsLinks?.length > 0 && (
+    <div class="sns">
+      {snsLinks.map((sns) => <a href={sns.url} target="_blank" rel="noopener noreferrer">{sns.label}</a>)}
+    </div>
+  )}
+</div>

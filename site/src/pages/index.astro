@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import StorySection from '../components/StorySection.astro'
+import PostListItem from '../components/PostListItem.astro'
+import {getSiteSettings, getRecentPosts, urlFor} from '../lib/sanity'
+
+const siteSettings = await getSiteSettings()
+const recentPosts = await getRecentPosts(3)
+---
+<BaseLayout siteSettings={siteSettings} title={siteSettings.siteTitle} currentPath="/">
+  <div class="kv">
+    <img src={urlFor(siteSettings.kvImage, 1800)} alt="" />
+    <p class="copy mincho" set:html={siteSettings.kvCopy.replace(/\n/g, '<br />')} />
+  </div>
+
+  {siteSettings.storySections.map((section) => (
+    <StorySection section={section} />
+  ))}
+
+  <div class="blog-sec">
+    <span class="en">BLOG</span>
+    {recentPosts.map((post, i) => (
+      <PostListItem post={post} showExcerpt={false} first={i === 0} />
+    ))}
+    <div class="pagination"><span></span><a href="/blog">ブログ一覧へ</a></div>
+  </div>
+</BaseLayout>

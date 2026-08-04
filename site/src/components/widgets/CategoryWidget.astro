@@ -1,0 +1,21 @@
+---
+interface CategoryCount {
+  title: string
+  slug: string
+  count: number
+}
+interface Props {
+  categories: CategoryCount[]
+}
+const {categories} = Astro.props
+---
+{categories.length > 0 && (
+  <div class="widget">
+    <span class="label">カテゴリ</span>
+    <ul>
+      {categories.map((cat) => (
+        <li><a href={`/category/${cat.slug}`}>{cat.title}</a><span class="count">{cat.count}</span></li>
+      ))}
+    </ul>
+  </div>
+)}

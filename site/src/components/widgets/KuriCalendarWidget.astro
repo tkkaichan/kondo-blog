@@ -1,0 +1,18 @@
+---
+import type {SiteSettings} from '../../lib/types'
+
+interface Props {
+  kuriCalendar: SiteSettings['kuriCalendar']
+}
+const {kuriCalendar} = Astro.props
+---
+{kuriCalendar && (
+  <div class="widget kuri">
+    <span class="label">栗の暦</span>
+    <div class="track"><span class="now" style={`left:${kuriCalendar.position}%;`}></span></div>
+    <div class="stages">
+      {kuriCalendar.stages.map((stage) => <span>{stage}</span>)}
+    </div>
+    <p class="status">{kuriCalendar.status}</p>
+  </div>
+)}

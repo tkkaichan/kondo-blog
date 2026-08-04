@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import OneColLayout from '../layouts/OneColLayout.astro'
+import {getSiteSettings} from '../lib/sanity'
+
+const siteSettings = await getSiteSettings()
+---
+<BaseLayout siteSettings={siteSettings} title="検索" currentPath="/search">
+  <OneColLayout>
+    <div class="list-head">
+      <span class="label">検索</span>
+    </div>
+    <div id="search"></div>
+  </OneColLayout>
+</BaseLayout>
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (typeof PagefindUI === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    new PagefindUI({element: '#search', showSubResults: true})
+    const initialQuery = params.get('q')
+    if (initialQuery) {
+      const input = document.querySelector('#search input')
+      if (input) {
+        input.value = initialQuery
+        input.dispatchEvent(new Event('input', {bubbles: true}))
+      }
+    }
+  })
+</script>

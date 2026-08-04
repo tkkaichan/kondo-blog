@@ -1,0 +1,4 @@
+{
+  "extends": "@sanity/tsconfig/recommended",
+  "include": ["./schemaTypes/**/*", "./sanity.config.ts", "./deskStructure.ts"]
+}

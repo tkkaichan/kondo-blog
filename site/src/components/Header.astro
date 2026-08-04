@@ -1,0 +1,17 @@
+---
+import type {SiteSettings} from '../lib/types'
+
+interface Props {
+  siteSettings: SiteSettings
+  currentPath: string
+}
+const {siteSettings, currentPath} = Astro.props
+---
+<header class="site">
+  <a class="site-title" href="/">{siteSettings.siteTitle}</a>
+  <nav class="global">
+    {siteSettings.navItems.map((item) => (
+      <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+</header>

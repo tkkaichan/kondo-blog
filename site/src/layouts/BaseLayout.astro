@@ -1,0 +1,58 @@
+---
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import '../styles/tokens.css'
+import type {SiteSettings} from '../lib/types'
+import {urlFor} from '../lib/sanity'
+
+interface Props {
+  siteSettings: SiteSettings
+  title: string
+  description?: string
+  ogImage?: unknown
+  currentPath: string
+  footerMaxWidth?: string
+  jsonLd?: Record<string, unknown>
+}
+
+const {siteSettings, title, description, ogImage, currentPath, footerMaxWidth, jsonLd} = Astro.props
+
+const pageTitle = currentPath === '/' ? siteSettings.siteTitle : `${title} — ${siteSettings.siteTitle}`
+const metaDescription = description || siteSettings.description || ''
+const image = urlFor(ogImage || siteSettings.kvImage, 1200)
+const canonicalURL = new URL(currentPath, Astro.site)
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  {metaDescription && <meta name="description" content={metaDescription} />}
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="alternate" type="application/rss+xml" title={siteSettings.siteTitle} href="/rss.xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  {metaDescription && <meta property="og:description" content={metaDescription} />}
+  <meta property="og:url" content={canonicalURL} />
+  {image && <meta property="og:image" content={image} />}
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap"
+  />
+
+  {jsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  )}
+</head>
+<body>
+  <Header siteSettings={siteSettings} currentPath={currentPath} />
+  <slot />
+  <Footer siteSettings={siteSettings} maxWidth={footerMaxWidth} />
+</body>
+</html>

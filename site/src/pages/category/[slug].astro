@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import TwoColLayout from '../../layouts/TwoColLayout.astro'
+import PostListItem from '../../components/PostListItem.astro'
+import Sidebar from '../../components/Sidebar.astro'
+import {getSiteSettings, getAllCategories, getPostsByCategory} from '../../lib/sanity'
+
+export async function getStaticPaths() {
+  const categories = await getAllCategories()
+  return categories.map((cat) => ({params: {slug: cat.slug}, props: {categoryTitle: cat.title}}))
+}
+
+const {slug} = Astro.params
+const {categoryTitle} = Astro.props
+const siteSettings = await getSiteSettings()
+const posts = await getPostsByCategory(slug!)
+---
+<BaseLayout siteSettings={siteSettings} title={`カテゴリ：${categoryTitle}`} currentPath={`/category/${slug}`}>
+  <TwoColLayout>
+    <div class="list-head">
+      <span class="label">カテゴリ：{categoryTitle}</span>
+    </div>
+    {posts.length > 0
+      ? posts.map((post) => <PostListItem post={post} />)
+      : <p class="excerpt">記事が見つかりませんでした。</p>}
+    <Sidebar slot="aside" siteSettings={siteSettings} />
+  </TwoColLayout>
+</BaseLayout>

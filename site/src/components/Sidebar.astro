@@ -1,0 +1,27 @@
+---
+import type {SiteSettings, Post} from '../lib/types'
+import ProfileWidget from './widgets/ProfileWidget.astro'
+import SearchWidget from './widgets/SearchWidget.astro'
+import RecentPostsWidget from './widgets/RecentPostsWidget.astro'
+import CategoryWidget from './widgets/CategoryWidget.astro'
+import ArchiveWidget from './widgets/ArchiveWidget.astro'
+import KuriCalendarWidget from './widgets/KuriCalendarWidget.astro'
+import {getAllCategories, getArchive, getRecentPosts} from '../lib/sanity'
+
+interface Props {
+  siteSettings: SiteSettings
+}
+const {siteSettings} = Astro.props
+
+const [recentPosts, categories, archive] = await Promise.all([
+  getRecentPosts(5),
+  getAllCategories(),
+  getArchive(),
+])
+---
+<ProfileWidget siteSettings={siteSettings} />
+<SearchWidget />
+<RecentPostsWidget posts={recentPosts as Post[]} />
+<CategoryWidget categories={categories} />
+<ArchiveWidget archive={archive} />
+<KuriCalendarWidget kuriCalendar={siteSettings.kuriCalendar} />

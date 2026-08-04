@@ -1,0 +1,18 @@
+---
+import type {StorySection as StorySectionType} from '../lib/types'
+import {urlFor} from '../lib/sanity'
+
+interface Props {
+  section: StorySectionType
+}
+const {section} = Astro.props
+---
+<section class="story">
+  <img src={urlFor(section.image, 900)} alt="" loading="lazy" />
+  <div class="txt">
+    <span class="en">{section.enLabel}</span>
+    <h2 class="mincho">{section.title}</h2>
+    <p>{section.body}</p>
+    {section.linkHref && <a class="more" href={section.linkHref}>{section.linkLabel}</a>}
+  </div>
+</section>

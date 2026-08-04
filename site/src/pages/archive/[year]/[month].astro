@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import TwoColLayout from '../../../layouts/TwoColLayout.astro'
+import PostListItem from '../../../components/PostListItem.astro'
+import Sidebar from '../../../components/Sidebar.astro'
+import {getSiteSettings, getArchive, getPostsByArchive} from '../../../lib/sanity'
+
+export async function getStaticPaths() {
+  const archive = await getArchive()
+  return archive.map((a) => ({params: {year: a.year, month: a.month}}))
+}
+
+const {year, month} = Astro.params
+const siteSettings = await getSiteSettings()
+const posts = await getPostsByArchive(year!, month!)
+const label = `${year}年${Number(month)}月`
+---
+<BaseLayout siteSettings={siteSettings} title={label} currentPath={`/archive/${year}/${month}`}>
+  <TwoColLayout>
+    <div class="list-head">
+      <span class="label">{label}</span>
+    </div>
+    {posts.length > 0
+      ? posts.map((post) => <PostListItem post={post} />)
+      : <p class="excerpt">記事が見つかりませんでした。</p>}
+    <Sidebar slot="aside" siteSettings={siteSettings} />
+  </TwoColLayout>
+</BaseLayout>

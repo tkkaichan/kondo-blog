@@ -1,0 +1,24 @@
+---
+interface ArchiveEntry {
+  year: string
+  month: string
+  count: number
+}
+interface Props {
+  archive: ArchiveEntry[]
+}
+const {archive} = Astro.props
+---
+{archive.length > 0 && (
+  <div class="widget">
+    <span class="label">アーカイブ</span>
+    <ul>
+      {archive.map((a) => (
+        <li>
+          <a href={`/archive/${a.year}/${a.month}`}>{a.year}年{Number(a.month)}月</a>
+          <span class="count">{a.count}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

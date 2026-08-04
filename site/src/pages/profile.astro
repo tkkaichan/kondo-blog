@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import OneColLayout from '../layouts/OneColLayout.astro'
+import PortableText from '../components/PortableText.astro'
+import {getSiteSettings, getPageBySlug, urlFor} from '../lib/sanity'
+
+const siteSettings = await getSiteSettings()
+const page = await getPageBySlug('profile')
+const {profileWidget, snsLinks} = siteSettings
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteSettings.siteTitle,
+  description: profileWidget?.text,
+}
+---
+<BaseLayout
+  siteSettings={siteSettings}
+  title="プロフィール"
+  currentPath="/profile"
+  footerMaxWidth="640px"
+  jsonLd={jsonLd}
+>
+  <OneColLayout>
+    <div class="profile-page">
+      <h1>プロフィール</h1>
+
+      {profileWidget?.photo && (
+        <>
+          <img class="portrait" src={urlFor(profileWidget.photo, 360)} alt="" />
+          <p class="portrait-cap">{siteSettings.siteTitle}</p>
+        </>
+      )}
+
+      <section>
+        <span class="label">紹介</span>
+        <div class="content">
+          <p>{profileWidget?.text}</p>
+        </div>
+      </section>
+
+      {page?.body && (
+        <section>
+          <span class="label">詳細</span>
+          <div class="content page-body">
+            <PortableText blocks={(page.body as never) || []} />
+          </div>
+        </section>
+      )}
+
+      {snsLinks?.length > 0 && (
+        <section>
+          <span class="label">連絡先</span>
+          <div class="content">
+            <p>
+              {snsLinks.map((sns, i) => (
+                <>
+                  {i > 0 && '　'}
+                  <a href={sns.url} target="_blank" rel="noopener noreferrer">{sns.label}</a>
+                </>
+              ))}
+            </p>
+          </div>
+        </section>
+      )}
+    </div>
+  </OneColLayout>
+</BaseLayout>

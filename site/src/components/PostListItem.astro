@@ -1,0 +1,19 @@
+---
+import type {Post} from '../lib/types'
+import {formatDate} from '../lib/date'
+
+interface Props {
+  post: Post
+  showExcerpt?: boolean
+  first?: boolean
+}
+const {post, showExcerpt = true, first = false} = Astro.props
+---
+<div class="post-item" style={first ? 'border-top:none;padding-top:0.5rem;' : undefined}>
+  <div class="meta">
+    <span class="date">{formatDate(post.publishedAt)}</span>
+    {post.category && <a class="cat" href={`/category/${post.category.slug}`}>{post.category.title}</a>}
+  </div>
+  <h2><a href={`/posts/${post.slug}`}>{post.title}</a></h2>
+  {showExcerpt && post.excerpt && <p class="excerpt">{post.excerpt}</p>}
+</div>

@@ -1,0 +1,18 @@
+---
+import type {Post} from '../../lib/types'
+
+interface Props {
+  posts: Post[]
+}
+const {posts} = Astro.props
+---
+{posts.length > 0 && (
+  <div class="widget">
+    <span class="label">最新記事</span>
+    <ul>
+      {posts.map((post) => (
+        <li><a href={`/posts/${post.slug}`}>{post.title}</a></li>
+      ))}
+    </ul>
+  </div>
+)}

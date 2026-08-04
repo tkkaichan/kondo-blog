@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import TwoColLayout from '../../layouts/TwoColLayout.astro'
+import Sidebar from '../../components/Sidebar.astro'
+import PortableText from '../../components/PortableText.astro'
+import {getSiteSettings, getAllPosts, getPostBySlug, urlFor} from '../../lib/sanity'
+import {formatDate} from '../../lib/date'
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts()
+  return posts.map((post) => ({params: {slug: post.slug}}))
+}
+
+const {slug} = Astro.params
+const [siteSettings, post, allPosts] = await Promise.all([
+  getSiteSettings(),
+  getPostBySlug(slug!),
+  getAllPosts(),
+])
+
+if (!post) {
+  return Astro.redirect('/blog')
+}
+
+const index = allPosts.findIndex((p) => p.slug === slug)
+const prevPost = allPosts[index + 1]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  datePublished: post.publishedAt,
+  description: post.excerpt,
+  image: urlFor(post.mainImage || siteSettings.kvImage, 1200),
+}
+---
+<BaseLayout
+  siteSettings={siteSettings}
+  title={post.title}
+  description={post.excerpt}
+  ogImage={post.mainImage}
+  currentPath={`/posts/${post.slug}`}
+  jsonLd={jsonLd}
+>
+  <TwoColLayout>
+    <article class="post">
+      <div class="meta">
+        <span class="date">{formatDate(post.publishedAt)}</span>
+        {post.category && <a class="cat" href={`/category/${post.category.slug}`}>{post.category.title}</a>}
+      </div>
+      <h1>{post.title}</h1>
+
+      {post.mainImage && (
+        <figure class="figure">
+          <img src={urlFor(post.mainImage, 900)} alt="" />
+        </figure>
+      )}
+
+      <div class="body">
+        <PortableText blocks={(post.body as never) || []} />
+      </div>
+
+      <div class="post-foot">
+        <span>{prevPost && <a href={`/posts/${prevPost.slug}`}>← {prevPost.title}</a>}</span>
+        <a href="/blog">一覧へ</a>
+      </div>
+    </article>
+
+    <Sidebar slot="aside" siteSettings={siteSettings} />
+  </TwoColLayout>
+</BaseLayout>
