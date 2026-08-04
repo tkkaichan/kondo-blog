@@ -13,7 +13,9 @@ if (isSanityConfigured) {
     projectId,
     dataset,
     apiVersion: '2024-01-01',
-    useCdn: true,
+    // ビルドは公開時webhookで都度キックされる低頻度バッチなので、CDNキャッシュの反映遅延による
+    // 「公開直後の画像が古いまま焼き込まれる」レース条件を避けるため常に最新データを取得する。
+    useCdn: false,
   })
 }
 
