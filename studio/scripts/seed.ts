@@ -118,13 +118,21 @@ async function main() {
     _type: 'page',
     title: 'プロフィール',
     slug: {_type: 'slug', current: 'profile'},
-    intro: '近藤泰樹。熊本・山鹿で栗と甘藷を育てながら、Webとマーケティングの仕組みづくりを仕事にしています。',
+    comment: '近藤泰樹。熊本・山鹿で栗と甘藷を育てながら、Webとマーケティングの仕組みづくりを仕事にしています。',
+    career: [
+      {
+        _key: crypto.randomUUID(),
+        _type: 'careerItem',
+        period: '（あとから入力）',
+        description: '（あとから入力：経歴を古い順・新しい順など好きな並びで箇条書きにする想定）',
+      },
+    ],
     snsLinks: [
       {_key: crypto.randomUUID(), label: 'X', url: 'https://x.com/'},
       {_key: crypto.randomUUID(), label: 'Note', url: 'https://note.com/'},
     ],
-    body: paragraphs(
-      '（あとから入力：肩書が定まっていないため、いまは一文の自己紹介だけ置く想定。例——熊本・山鹿で栗と甘藷を育てながら、Webとマーケティングの仕組みづくりを仕事にしています。）',
+    initiatives: paragraphs(
+      '（あとから入力：栗と甘藷の栽培、Web制作・マーケティングの仕事など、いま取り組んでいることをここに書く想定。）',
     ),
   })
 

@@ -13,12 +13,19 @@ export interface Post {
   body?: unknown
 }
 
+export interface CareerItem {
+  period: string
+  description: string
+}
+
 export interface PageDoc {
   title: string
   slug: string
   body?: unknown
   photo?: unknown
-  intro?: string
+  comment?: string
+  career?: CareerItem[]
+  initiatives?: unknown
   snsLinks?: SnsLink[]
 }
 

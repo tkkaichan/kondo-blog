@@ -6,12 +6,12 @@ interface Props {
   page: PageDoc | null
 }
 const {page} = Astro.props
-const {photo, intro, snsLinks} = page ?? {}
+const {photo, comment, snsLinks} = page ?? {}
 ---
 <div class="widget profile-w">
   <span class="label">書いている人</span>
   {photo && <img class="photo" src={urlFor(photo, 144)} alt="" />}
-  {intro && <p>{intro}</p>}
+  {comment && <p>{comment}</p>}
   {snsLinks?.length > 0 && (
     <div class="sns">
       {snsLinks.map((sns) => <a href={sns.url} target="_blank" rel="noopener noreferrer">{sns.label}</a>)}

@@ -6,13 +6,13 @@ import {getSiteSettings, getPageBySlug, urlFor} from '../lib/sanity'
 
 const siteSettings = await getSiteSettings()
 const page = await getPageBySlug('profile')
-const {photo, intro, snsLinks} = page ?? {}
+const {photo, comment, career, initiatives, snsLinks} = page ?? {}
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: siteSettings.siteTitle,
-  description: intro,
+  description: comment,
 }
 ---
 <BaseLayout
@@ -33,18 +33,36 @@ const jsonLd = {
         </>
       )}
 
-      <section>
-        <span class="label">紹介</span>
-        <div class="content">
-          <p>{intro}</p>
-        </div>
-      </section>
-
-      {page?.body && (
+      {comment && (
         <section>
-          <span class="label">詳細</span>
+          <span class="label">一言</span>
+          <div class="content">
+            <p>{comment}</p>
+          </div>
+        </section>
+      )}
+
+      {career?.length > 0 && (
+        <section>
+          <span class="label">経歴</span>
+          <div class="content">
+            <ul class="career-list">
+              {career.map((item) => (
+                <li>
+                  <span class="period">{item.period}</span>
+                  <span class="desc">{item.description}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {initiatives && (
+        <section>
+          <span class="label">取り組み</span>
           <div class="content page-body">
-            <PortableText blocks={(page.body as never) || []} />
+            <PortableText blocks={(initiatives as never) || []} />
           </div>
         </section>
       )}

@@ -126,7 +126,7 @@ export async function getPostsByArchive(year: string, month: string) {
 export async function getPageBySlug(slug: string) {
   return fetchOrMock(
     `*[_type == "page" && slug.current == $slug][0]{
-      title, "slug": slug.current, body, photo, intro, snsLinks
+      title, "slug": slug.current, body, photo, comment, career, initiatives, snsLinks
     }`,
     {slug},
     mockData.pages.find((p) => p.slug === slug) ?? null,

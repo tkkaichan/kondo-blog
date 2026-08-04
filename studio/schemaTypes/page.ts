@@ -1,7 +1,7 @@
 import {defineField, defineType} from 'sanity'
 
-const isProfilePage = (document: Record<string, unknown> | undefined) =>
-  (document?.slug as {current?: string} | undefined)?.current !== 'profile'
+const isProfileDoc = (document: Record<string, unknown> | undefined) =>
+  (document?.slug as {current?: string} | undefined)?.current === 'profile'
 
 export default defineType({
   name: 'page',
@@ -30,14 +30,64 @@ export default defineType({
       type: 'image',
       options: {hotspot: true},
       fields: [defineField({name: 'alt', title: '代替テキスト', type: 'string'})],
-      hidden: ({document}) => isProfilePage(document),
+      hidden: ({document}) => !isProfileDoc(document),
     }),
     defineField({
-      name: 'intro',
-      title: '一文（サイドバー等に表示される紹介文）',
+      name: 'comment',
+      title: '一言（サイドバー等に表示される短い紹介文）',
       type: 'text',
-      rows: 3,
-      hidden: ({document}) => isProfilePage(document),
+      rows: 2,
+      hidden: ({document}) => !isProfileDoc(document),
+    }),
+    defineField({
+      name: 'career',
+      title: '経歴（時系列で古い順・新しい順、好きな順に並べる）',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'careerItem',
+          fields: [
+            defineField({
+              name: 'period',
+              title: '時期（例：2018）',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'description',
+              title: '内容',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: {title: 'description', subtitle: 'period'},
+          },
+        },
+      ],
+      hidden: ({document}) => !isProfileDoc(document),
+    }),
+    defineField({
+      name: 'initiatives',
+      title: '取り組み',
+      type: 'array',
+      of: [
+        {type: 'block'},
+        {
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            defineField({
+              name: 'alt',
+              title: '代替テキスト',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+        },
+      ],
+      hidden: ({document}) => !isProfileDoc(document),
     }),
     defineField({
       name: 'body',
@@ -58,6 +108,7 @@ export default defineType({
           ],
         },
       ],
+      hidden: ({document}) => isProfileDoc(document),
     }),
     defineField({
       name: 'snsLinks',
@@ -76,7 +127,7 @@ export default defineType({
           },
         },
       ],
-      hidden: ({document}) => isProfilePage(document),
+      hidden: ({document}) => !isProfileDoc(document),
     }),
   ],
   preview: {

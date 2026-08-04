@@ -470,6 +470,21 @@ article.post .body h2 {
 .profile-page section .content p {
   max-width: 36em;
 }
+.profile-page .career-list {
+  list-style: none;
+}
+.profile-page .career-list li {
+  display: flex;
+  gap: 1.5rem;
+}
+.profile-page .career-list li + li {
+  margin-top: 0.9rem;
+}
+.profile-page .career-list .period {
+  flex-shrink: 0;
+  width: 5em;
+  color: #8a8a8a;
+}
 
 /* ===== 固定ページ本文（Portable Text） ===== */
 .page-body p {
