@@ -4,9 +4,9 @@
 
 | 領域 | 採用 | 備考 |
 |---|---|---|
-| CMS | Sanity（無料 Freeプラン） | 投稿・固定ページ・サイト設定を管理 |
+| CMS | Sanity（無料 Freeプラン） | 投稿・固定ページ・サイト設定を管理。プロジェクトID `72k8fyik` |
 | フレームワーク | Astro（最新安定版） | 完全静的出力（SSG）。SSR/アイランドは原則不使用 |
-| ホスティング | Cloudflare Pages（無料枠） | Git連携ビルド |
+| ホスティング | Vercel（無料 Hobbyプラン） | GitHub連携ビルド（Root Directory: `site`）。当初案のCloudflare Pagesから変更（Claudeとの直接連携のため） |
 | 検索 | Pagefind | ビルド時にインデックス生成。外部サービス不要 |
 | フォント | Google Fonts（Zen Kaku Gothic New） | サブセット・self-host化を検討 |
 | ドメイン | TBD | 決まり次第 Cloudflare で設定 |
@@ -106,11 +106,11 @@ kondo-blog/
 
 ## 5. ビルド・デプロイ
 
-- GitHub リポジトリ → Cloudflare Pages 連携（mainブランチ push で自動ビルド）
-- Sanity 公開時 webhook → Cloudflare Pages Deploy Hook を叩いて再ビルド
-- ビルドコマンド例：`astro build && pagefind --site dist`
-- Sanity Studio は `studio/` から `sanity deploy`（*.sanity.studio の無料ホスティング）で運用
-- 環境変数：SANITY_PROJECT_ID / SANITY_DATASET。**APIキー類は .env で管理し、リポジトリにコミットしない**（.gitignore 必須）
+- GitHub リポジトリ（tkkaichan/kondo-blog）→ Vercel 連携（mainブランチ push で自動ビルド。Root Directory: `site`）
+- Sanity 公開時 webhook（`vercel-deploy-on-publish`）→ Vercel Deploy Hook を叩いて再ビルド（設定済み）
+- ビルドコマンド：`astro build && pagefind --site dist`
+- Sanity Studio は `studio/` から `sanity deploy`（https://taiki-kondo-blog.sanity.studio/）で運用。GitHub push では自動反映されないため手動デプロイが必要
+- 環境変数：SANITY_PROJECT_ID / SANITY_DATASET。**APIキー類は .env で管理し、リポジトリにコミットしない**（.gitignore 必須）。Vercel Deploy Hook URLも同様に秘匿する
 
 ## 6. SEO / 配信
 

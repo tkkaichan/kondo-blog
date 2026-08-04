@@ -1,6 +1,6 @@
 # CLAUDE.md — Claude Code 作業指針
 
-このリポジトリは近藤泰樹の個人ブログ（Sanity + Astro + Cloudflare Pages）。
+このリポジトリは近藤泰樹の個人ブログ（Sanity + Astro + Vercel）。
 
 ## 必読ドキュメント
 - `docs/DESIGN.md` … デザインの唯一の基準。**特に §1 禁止事項と §2 差別化要素は毎回の実装前に確認すること**
@@ -17,5 +17,6 @@
 
 ## 現在地
 - 設計フェーズ完了（2026.08）。トップ＝写真基調（DESIGN.md §6・カンプ「トップ（確定）」タブ）、/blog以下＝クラシックWP型で確定
-- 実装は docs/REQUIREMENTS.md §8 のマイルストーン M1 から着手。カンプの仮写真（picsum）は実装時にプレースホルダとして流用してよいが、公開前に本人撮影写真へ差し替える
+- M1〜M3実装済み（2026.08.04）：Astroサイト一式（トップ／ブログ一覧／記事詳細／カテゴリ／アーカイブ／プロフィール／検索／RSS/sitemap）、Sanityスキーマ・Studio・初期コンテンツ、Vercel本番デプロイ、Sanity webhook→Vercel Deploy Hookの自動再ビルドまで完了
+- 未着手：本人撮影写真への差し替え（現状picsumプレースホルダ）、yuzuriha.companyサブドメイン設定、M4（Lighthouse調整・JSON-LD仕上げ）
 - サイト名・ドメイン・肩書・経歴文言は TBD。プレースホルダで進め、siteSettings から差し替え可能にしておく
