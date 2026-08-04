@@ -6,13 +6,13 @@ import {getSiteSettings, getPageBySlug, urlFor} from '../lib/sanity'
 
 const siteSettings = await getSiteSettings()
 const page = await getPageBySlug('profile')
-const {profileWidget, snsLinks} = siteSettings
+const {photo, intro, snsLinks} = page ?? {}
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: siteSettings.siteTitle,
-  description: profileWidget?.text,
+  description: intro,
 }
 ---
 <BaseLayout
@@ -26,9 +26,9 @@ const jsonLd = {
     <div class="profile-page">
       <h1>プロフィール</h1>
 
-      {profileWidget?.photo && (
+      {photo && (
         <>
-          <img class="portrait" src={urlFor(profileWidget.photo, 360)} alt="" />
+          <img class="portrait" src={urlFor(photo, 360)} alt="" />
           <p class="portrait-cap">{siteSettings.siteTitle}</p>
         </>
       )}
@@ -36,7 +36,7 @@ const jsonLd = {
       <section>
         <span class="label">紹介</span>
         <div class="content">
-          <p>{profileWidget?.text}</p>
+          <p>{intro}</p>
         </div>
       </section>
 

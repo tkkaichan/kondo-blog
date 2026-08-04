@@ -95,6 +95,12 @@ const pages: PageDoc[] = [
   {
     title: 'プロフィール',
     slug: 'profile',
+    photo: 'https://picsum.photos/seed/portrait/200/200',
+    intro: '近藤泰樹。熊本・山鹿で栗と甘藷を育てながら、Webとマーケティングの仕組みづくりを仕事にしています。',
+    snsLinks: [
+      {label: 'X', url: 'https://x.com/'},
+      {label: 'Note', url: 'https://note.com/'},
+    ],
     body: [
       ...paragraphs(
         '（あとから入力：肩書が定まっていないため、いまは一文の自己紹介だけ置く想定。例——熊本・山鹿で栗と甘藷を育てながら、Webとマーケティングの仕組みづくりを仕事にしています。）',
@@ -130,14 +136,6 @@ const siteSettings: SiteSettings = {
       linkLabel: '活動について',
       linkHref: '/profile',
     },
-  ],
-  profileWidget: {
-    photo: 'https://picsum.photos/seed/portrait/200/200',
-    text: '近藤泰樹。熊本・山鹿で栗と甘藷を育てながら、Webとマーケティングの仕組みづくりを仕事にしています。',
-  },
-  snsLinks: [
-    {label: 'X', url: 'https://x.com/'},
-    {label: 'Note', url: 'https://note.com/'},
   ],
   kuriCalendar: {
     position: 58,

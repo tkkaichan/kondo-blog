@@ -17,6 +17,9 @@ export interface PageDoc {
   title: string
   slug: string
   body?: unknown
+  photo?: unknown
+  intro?: string
+  snsLinks?: SnsLink[]
 }
 
 export interface StorySection {
@@ -45,11 +48,6 @@ export interface SiteSettings {
   kvImage?: unknown
   kvCopy: string
   storySections: StorySection[]
-  profileWidget: {
-    photo?: unknown
-    text: string
-  }
-  snsLinks: SnsLink[]
   kuriCalendar: {
     position: number
     stages: string[]

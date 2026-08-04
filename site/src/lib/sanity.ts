@@ -47,7 +47,6 @@ export async function getSiteSettings() {
       siteTitle, description, navItems,
       kvImage, kvCopy,
       storySections,
-      profileWidget, snsLinks,
       kuriCalendar
     }`,
     {},
@@ -127,7 +126,7 @@ export async function getPostsByArchive(year: string, month: string) {
 export async function getPageBySlug(slug: string) {
   return fetchOrMock(
     `*[_type == "page" && slug.current == $slug][0]{
-      title, "slug": slug.current, body
+      title, "slug": slug.current, body, photo, intro, snsLinks
     }`,
     {slug},
     mockData.pages.find((p) => p.slug === slug) ?? null,

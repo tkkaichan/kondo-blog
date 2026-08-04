@@ -23,6 +23,6 @@ const posts = await getPostsByCategory(slug!)
     {posts.length > 0
       ? posts.map((post) => <PostListItem post={post} />)
       : <p class="excerpt">記事が見つかりませんでした。</p>}
-    <Sidebar slot="aside" siteSettings={siteSettings} />
+    <Sidebar slot="aside" />
   </TwoColLayout>
 </BaseLayout>

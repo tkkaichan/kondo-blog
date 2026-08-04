@@ -79,39 +79,6 @@ export default defineType({
       ],
     }),
     defineField({
-      name: 'profileWidget',
-      title: 'プロフィール小窓（サイドバー）',
-      type: 'object',
-      fields: [
-        defineField({
-          name: 'photo',
-          title: '写真',
-          type: 'image',
-          options: {hotspot: true},
-          fields: [defineField({name: 'alt', title: '代替テキスト', type: 'string'})],
-        }),
-        defineField({name: 'text', title: '一文', type: 'text', rows: 3}),
-      ],
-    }),
-    defineField({
-      name: 'snsLinks',
-      title: 'SNSリンク',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          name: 'snsLink',
-          fields: [
-            defineField({name: 'label', title: 'ラベル', type: 'string'}),
-            defineField({name: 'url', title: 'URL', type: 'url'}),
-          ],
-          preview: {
-            select: {title: 'label', subtitle: 'url'},
-          },
-        },
-      ],
-    }),
-    defineField({
       name: 'kuriCalendar',
       title: '栗の暦バー',
       type: 'object',

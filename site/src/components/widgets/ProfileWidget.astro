@@ -1,17 +1,17 @@
 ---
-import type {SiteSettings} from '../../lib/types'
+import type {PageDoc} from '../../lib/types'
 import {urlFor} from '../../lib/sanity'
 
 interface Props {
-  siteSettings: SiteSettings
+  page: PageDoc | null
 }
-const {siteSettings} = Astro.props
-const {profileWidget, snsLinks} = siteSettings
+const {page} = Astro.props
+const {photo, intro, snsLinks} = page ?? {}
 ---
 <div class="widget profile-w">
   <span class="label">書いている人</span>
-  {profileWidget?.photo && <img class="photo" src={urlFor(profileWidget.photo, 144)} alt="" />}
-  {profileWidget?.text && <p>{profileWidget.text}</p>}
+  {photo && <img class="photo" src={urlFor(photo, 144)} alt="" />}
+  {intro && <p>{intro}</p>}
   {snsLinks?.length > 0 && (
     <div class="sns">
       {snsLinks.map((sns) => <a href={sns.url} target="_blank" rel="noopener noreferrer">{sns.label}</a>)}
